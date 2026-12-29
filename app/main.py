@@ -5,11 +5,18 @@ import os
 import subprocess
 import sys
 from datetime import datetime
+from pathlib import Path
 from threading import Lock
 from time import monotonic
 
 import streamlit as st
 from dotenv import dotenv_values
+
+# The Streamlit CLI can put only the entrypoint directory on the import path.
+# Add its parent so the app and shared scripts resolve from this checkout.
+repo_root = str(Path(__file__).resolve().parents[1])
+if repo_root not in sys.path:
+    sys.path.insert(0, repo_root)
 
 from app.dashboard import clear_dashboard_cache, show_dashboard
 from app.database import DataError, Database
