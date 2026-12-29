@@ -3,7 +3,7 @@
 Run the app from the repository root using the existing virtual environment.
 
 ```bash
-.venv/bin/python -m pip install -r environment/requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m streamlit run app/main.py
 ```
 
